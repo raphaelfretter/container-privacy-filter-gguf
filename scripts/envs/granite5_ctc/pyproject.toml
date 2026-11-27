@@ -1,0 +1,8 @@
+[project]
+name = "granite5_ctc"
+version = "0.1.0"
+description = "Environment for converting granite-speech-5.0-470m-turboctc to GGUF"
+requires-python = ">=3.11"
+dependencies = [
+    "gguf>=0.10",
+]
