@@ -32,7 +32,8 @@ RUN mkdir -p /build/models/openai && \
 # Input: /build/models/openai (safetensors + config.json)
 # Output: /converted/privacy-filter-BF16.gguf (matching granite5_ctc pattern)
 RUN mkdir -p /converted && \
-    python convert-privacyfilter.py "/build/models/openai" --outdir /converted --reference-dtype BF16
+    python convert-privacyfilter.py "/build/models/openai" --outdir /converted --reference-dtype BF16 && \
+    ls -la /converted
 
 ## STAGE 3: Final slim stage - copy only the reference GGUF model
 FROM registry.access.redhat.com/ubi9/ubi-micro:9.4
